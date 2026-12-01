@@ -100,6 +100,19 @@
       previewTheme: 'light',
       previewLoaderIds: ['jigg-heart', 'jigg-bell', 'jigg-rocket', 'jigg-confetti'],
     },
+    {
+      index: '07',
+      slug: '07-aura-clash-ui',
+      title: '12 Aura Clash UI',
+      titleZh: '动漫格斗风 WebGL2 交互控件库',
+      path: './07-aura-clash-ui/index.html',
+      date: '2026-12',
+      tags: ['WebGL2', 'Canvas 2D', 'SVG SFX', '12 Controls', 'MIT'],
+      description:
+        '完整收录并离线重构 Justin Finkelman 的 Aura Clash UI 全部 12 款动漫格斗风交互控件（按钮、对波滑块、三阶能量槽、弹反复选、瞬步开关、剑气页签等），支持三元素配色、午夜道场双主题、12fps 日漫一拍二、全员连招演示与居中弹窗独立 HTML 导出。',
+      previewTheme: 'dark',
+      previewLoaderIds: ['aura-button', 'aura-slider', 'aura-meter', 'aura-copy'],
+    },
   ];
 
   globalScope.VisualLabWorks = Object.freeze(WORKS);

@@ -12,6 +12,7 @@
 | `04` | **AI Thinking Orbs** | [`04-thinking-orbs/`](./04-thinking-orbs/) | HTML + Canvas 2D + Vanilla JS | 零依赖实现 9 款 AI Agent 语义思考球，支持点阵/等高线双形态、64px/24px 双密度实景对照、鼠标悬停弹性交互与单模块独立 HTML 导出 |
 | `05` | **36 Dot-Matrix Thinking** | [`05-dot-matrix-thinking/`](./05-dot-matrix-thinking/) | HTML + Canvas 2D + Vanilla JS | 纯代码复刻 6×6 共 36 款霓虹点阵 AI 思考矩阵，支持 5×5 / 7×7 / 9×9 分辨率、六大流派筛选、双主题切换与单模块独立 HTML 导出 |
 | `06` | **80 Jiggicons** | [`06-jiggicons/`](./06-jiggicons/) | HTML + SVG + Web Audio + Vanilla JS | 完整收录 Jiggicons 官方 80 款免费商用动态图标，支持 Tonal / Duotone / Outline / Solid / Glass 五种风格、原片柔彩配色、弹簧物理动效、空间立体声音效与一键 SVG 导出 |
+| `07` | **12 Aura Clash UI** | [`07-aura-clash-ui/`](./07-aura-clash-ui/) | HTML + WebGL2 + Canvas 2D + Web Audio | 完整收录并离线重构 Aura Clash UI 全部 12 款动漫格斗风 Web 交互控件（MIT），支持三元素色系、日夜双主题、12fps 日漫一拍二、全员连招演示与居中弹窗独立源码导出 |
 
 ## 本地预览
 

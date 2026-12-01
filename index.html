@@ -340,6 +340,7 @@
   <script src="./05-dot-matrix-thinking/js/patterns/04-geometry.js"></script>
   <script src="./05-dot-matrix-thinking/js/patterns/05-orbits.js"></script>
   <script src="./06-jiggicons/js/preview-icons.js"></script>
+  <script src="./07-aura-clash-ui/js/preview-aura.js"></script>
   <script src="./works.js"></script>
 
   <script>
@@ -356,6 +357,9 @@
        * @returns {object|undefined} 匹配的动效定义对象
        */
       function resolvePreviewLoader(loaderId) {
+        if (globalScope.AuraClashPreviewRegistry && globalScope.AuraClashPreviewRegistry.getById(loaderId)) {
+          return globalScope.AuraClashPreviewRegistry.getById(loaderId);
+        }
         if (globalScope.JiggiconsPreviewRegistry && globalScope.JiggiconsPreviewRegistry.getById(loaderId)) {
           return globalScope.JiggiconsPreviewRegistry.getById(loaderId);
         }

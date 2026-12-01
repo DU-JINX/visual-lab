@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-aura-element="arcane">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 Aura Clash UI — 12 款动漫格斗风 WebGL2 交互控件库</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+  <script>
+    /**
+     * 在 Aura Clash 运行时初始化前读取 URL 主题/元素/帧率参数并同步至根元素。
+     */
+    (function applyInitialQueryPreset() {
+      'use strict';
+      const params = new URLSearchParams(window.location.search);
+      const html = document.documentElement;
+      const theme = params.get('theme');
+      const motion = params.get('motion');
+      const el = params.get('el');
+      if (theme === 'dark') html.dataset.auraTheme = 'dark';
+      if (motion === 'twos') html.dataset.auraMotion = 'twos';
+      if (el === 'arcane' || el === 'thunder' || el === 'solar') {
+        html.dataset.auraElement = el;
+      }
+    }());
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-eyebrow">
+          <a href="../index.html" class="back-home-link">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="M11 18l-6-6 6-6" />
+            </svg>
+            <span>Visual Lab</span>
+          </a>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>07 · AURA CLASH UI</span>
+        </div>
+        <h1 class="brand-title">12 款动漫格斗风 WebGL2 交互控件库</h1>
+        <p class="brand-subtitle">
+          完整收录并离线重构 Justin Finkelman 开源的 Aura Clash UI：WebGL2 实时气焰与光束着色器、Canvas2D 作画闪击、日漫拟声字效与 Web Audio 音效，全零依赖开箱可玩。
+        </p>
+      </div>
+
+      <div class="top-actions" role="toolbar" aria-label="演出与音频全局控制">
+        <button type="button" id="btn-sound-toggle" class="action-btn" aria-pressed="true">
+          <span class="sound-indicator" aria-hidden="true"></span>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span id="sound-toggle-text">音效：开</span>
+        </button>
+
+        <button type="button" id="btn-combo-demo" class="action-btn is-primary">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span id="combo-demo-text">全员连招演示</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar-panel" aria-label="元素流派、主题、帧率与控件筛选">
+      <div class="toolbar-row">
+        <div class="control-group">
+          <div class="segmented-control" role="radiogroup" aria-label="全局元素色系">
+            <button type="button" class="segment-btn is-active" role="radio" data-element="arcane" aria-checked="true" title="Arcane 秘紫奥术">
+              <span class="el-dot is-arcane" aria-hidden="true"></span>
+              <span>秘紫</span>
+            </button>
+            <button type="button" class="segment-btn" role="radio" data-element="thunder" aria-checked="false" title="Thunder 雷鸣电金">
+              <span class="el-dot is-thunder" aria-hidden="true"></span>
+              <span>雷金</span>
+            </button>
+            <button type="button" class="segment-btn" role="radio" data-element="solar" aria-checked="false" title="Solar 烈焰炽红">
+              <span class="el-dot is-solar" aria-hidden="true"></span>
+              <span>烈焰</span>
+            </button>
+          </div>
+
+          <button type="button" id="btn-theme-toggle" class="action-btn" aria-pressed="false" title="切换暖纸日间 / 午夜道场主题">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span id="theme-toggle-text">午夜道场</span>
+          </button>
+
+          <button type="button" id="btn-motion-toggle" class="action-btn" aria-pressed="false" title="切换 60fps 丝滑 / 12fps 日漫一拍二定格帧率">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5" />
+            </svg>
+            <span id="motion-toggle-text">一拍二</span>
+          </button>
+
+          <button type="button" id="btn-field-toggle" class="action-btn" aria-pressed="true" title="开关页面底层 WebGL 玻璃折射背景场">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span id="field-toggle-text">玻璃场</span>
+          </button>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="画廊列数布局">
+          <button type="button" class="segment-btn is-active" data-layout="grid" aria-pressed="true" title="双列全览网格">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" />
+              <rect x="13" y="3" width="8" height="8" rx="1.5" />
+              <rect x="3" y="13" width="8" height="8" rx="1.5" />
+              <rect x="13" y="13" width="8" height="8" rx="1.5" />
+            </svg>
+            <span>双列</span>
+          </button>
+          <button type="button" class="segment-btn" data-layout="single" aria-pressed="false" title="单列宽舞台专注试玩">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="7" rx="1.5" />
+              <rect x="3" y="13" width="18" height="7" rx="1.5" />
+            </svg>
+            <span>宽舞台</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div id="category-bar" class="category-bar" role="group" aria-label="控件分类筛选"></div>
+
+        <div class="search-wrap">
+          <svg class="ui-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="搜索控件（中英文，如 进度条 / slider / 斩）"
+            autocomplete="off"
+          />
+          <button type="button" id="btn-search-clear" class="search-clear-btn is-hidden" aria-label="清空搜索关键词" title="清空搜索">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <div>
+        当前展示 <strong id="visible-count">12</strong> / <strong id="total-count">12</strong> 款 WebGL2 实机交互控件
+      </div>
+      <div>直接与卡片内控件交互 · 点击右上角图标可单卡重播或打开居中弹窗导出独立源码</div>
+    </div>
+
+    <main>
+      <div id="controls-grid" class="controls-grid" aria-label="Aura Clash UI 12 款交互控件画廊"></div>
+      <div id="empty-state" class="empty-state is-hidden">
+        <div>没有找到匹配的控件，试试切换分类或换个关键词吧。</div>
+        <button type="button" id="btn-reset-filter" class="action-btn">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>重置筛选条件</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="licence-footer">
+      <div>
+        核心 WebGL2 / Canvas2D / SVG 控件运行时与 28 条采样音效源自开源项目
+        <strong>Aura Clash UI</strong>（Copyright &copy; 2026 Justin Finkelman · MIT License）。
+      </div>
+      <div>
+        已适配为 Visual Lab 零依赖经典脚本与离线合成音效双模运行（支持 <code>file://</code> 双击直开与静态托管） ·
+        <a href="https://github.com/finktheartist/aura-clash-ui" target="_blank" rel="noopener noreferrer">原项目 GitHub ↗</a> ·
+        <a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener noreferrer">原版在线画廊 ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 居中聚焦与代码导出弹窗（严格使用居中 Modal，严禁侧滑抽屉） -->
+  <div id="focus-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-index" class="modal-index">01</span>
+          <h2 id="modal-title" class="modal-title">Button</h2>
+          <span id="modal-title-zh" class="modal-title-zh">蓄力必杀按钮</span>
+          <code id="modal-tag-pill" class="modal-tag-pill">&lt;aura-button&gt;</code>
+        </div>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="关闭弹窗" title="关闭（Esc）">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-stage-col">
+          <div id="modal-stage-canvas" class="modal-stage-canvas"></div>
+          <p id="modal-live-status" class="modal-live-status"></p>
+          <div id="modal-summary-box" class="modal-summary-box"></div>
+        </div>
+
+        <div class="modal-info-col">
+          <div class="api-card">
+            <h3 class="api-card-title">属性、方法与事件速查</h3>
+            <div id="modal-api-list" class="api-list"></div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-tabs" role="tablist" aria-label="代码导出格式切换">
+              <button type="button" class="code-tab-btn is-active" data-code-tab="embed" role="tab" aria-selected="true">组件调用</button>
+              <button type="button" class="code-tab-btn" data-code-tab="standalone" role="tab" aria-selected="false">独立 HTML</button>
+              <button type="button" class="code-tab-btn" data-code-tab="local" role="tab" aria-selected="false">本地离线引入</button>
+              <button type="button" class="code-tab-btn" data-code-tab="cli" role="tab" aria-selected="false">shadcn CLI</button>
+            </div>
+            <pre id="modal-code-preview" class="code-preview"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="modal-prev" class="action-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>上一个</span>
+          </button>
+          <button type="button" id="modal-next" class="action-btn">
+            <span>下一个</span>
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+          <button type="button" id="modal-replay" class="action-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span>重播招式</span>
+          </button>
+        </div>
+
+        <div class="modal-nav-group">
+          <span id="copy-toast" class="copy-toast" role="status" aria-live="polite">已复制到剪贴板</span>
+          <button type="button" id="modal-download-html" class="action-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>下载独立 HTML</span>
+          </button>
+          <button type="button" id="modal-copy-code" class="action-btn is-primary">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>复制当前代码</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 零依赖经典脚本（支持双击 file:// 本地直开与 GitHub Pages 静态部署） -->
+  <script src="./js/aura-clash-runtime.js"></script>
+  <script src="./js/controls-data.js"></script>
+  <script src="./js/snippet-builder.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
