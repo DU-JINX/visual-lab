@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>80 Jiggicons — 弹簧物理动效与空间音效图标库</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-eyebrow">
+          <a href="../index.html" class="back-home-link">← Visual Lab</a>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>06 · Jiggicons 80</span>
+        </div>
+        <h1 class="brand-title">80 款弹簧物理动效与空间音效图标集</h1>
+        <p class="brand-subtitle">
+          完整收录 Jiggicons 官方 80 款免费商用动态图标，支持 Tonal / Duotone / Outline / Solid / Glass 五种风格、Web Audio 空间拟音与一键 SVG 导出
+        </p>
+      </div>
+
+      <div class="top-actions" role="toolbar" aria-label="音频与演示控制">
+        <button type="button" id="btn-sound-toggle" class="action-btn" aria-pressed="true">
+          <span class="sound-dot" aria-hidden="true"></span>
+          <span id="sound-toggle-text">空间音效：开</span>
+        </button>
+        <button type="button" id="btn-wave-demo" class="action-btn is-accent">
+          波浪演示
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar-panel" aria-label="图标检索、风格与配色筛选">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="搜索图标（中英文，如 铃铛 / rocket / AI）"
+            autocomplete="off"
+          />
+          <button type="button" id="btn-search-clear" class="search-clear-btn is-hidden" aria-label="清空搜索">×</button>
+        </div>
+
+        <div class="control-group">
+          <div class="segmented-control" role="group" aria-label="图标风格切换">
+            <button type="button" class="segment-btn is-active" data-variant="tonal" aria-pressed="true">Tonal</button>
+            <button type="button" class="segment-btn" data-variant="duotone" aria-pressed="false">Duotone</button>
+            <button type="button" class="segment-btn" data-variant="outline" aria-pressed="false">Outline</button>
+            <button type="button" class="segment-btn" data-variant="solid" aria-pressed="false">Solid</button>
+            <button type="button" class="segment-btn" data-variant="glass" aria-pressed="false">Glass</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="control-group">
+          <div class="segmented-control" role="group" aria-label="配色主题模式">
+            <button type="button" class="segment-btn is-active" data-color-mode="pastel" aria-pressed="true">原片柔彩</button>
+            <button type="button" class="segment-btn" data-color-mode="mono" aria-pressed="false">极简黑灰</button>
+            <button type="button" class="segment-btn" data-color-mode="custom" aria-pressed="false">自定义色</button>
+          </div>
+
+          <div id="custom-palette-bar" class="color-palette-bar is-hidden" role="group" aria-label="预设主色与自定义拾色器">
+            <button type="button" class="swatch-btn is-active" data-swatch="#FF6214" style="background:#FF6214" aria-label="品牌橙"></button>
+            <button type="button" class="swatch-btn" data-swatch="#3B82F6" style="background:#3B82F6" aria-label="晴空蓝"></button>
+            <button type="button" class="swatch-btn" data-swatch="#10B981" style="background:#10B981" aria-label="翡翠绿"></button>
+            <button type="button" class="swatch-btn" data-swatch="#8B5CF6" style="background:#8B5CF6" aria-label="薰衣草紫"></button>
+            <button type="button" class="swatch-btn" data-swatch="#EC4899" style="background:#EC4899" aria-label="珊瑚粉"></button>
+            <button type="button" class="swatch-btn" data-swatch="#1A1A17" style="background:#1A1A17" aria-label="碳黑"></button>
+            <label class="color-picker-label">
+              <span>自选</span>
+              <input type="color" id="custom-color-input" class="color-picker-input" value="#FF6214" aria-label="自定义颜色" />
+            </label>
+          </div>
+        </div>
+
+        <div class="segmented-control size-control" role="group" aria-label="图标网格显示尺寸">
+          <button type="button" class="segment-btn" data-size="32" aria-pressed="false">32px</button>
+          <button type="button" class="segment-btn is-active" data-size="44" aria-pressed="true">44px</button>
+          <button type="button" class="segment-btn" data-size="56" aria-pressed="false">56px</button>
+        </div>
+      </div>
+
+      <div id="category-bar" class="category-bar" role="group" aria-label="官方 17 类图标筛选"></div>
+    </section>
+
+    <div class="status-bar">
+      <div class="status-count">
+        当前显示 <strong id="visible-count">80</strong> / <strong id="total-count">80</strong> 款官方免费图标
+      </div>
+      <div>悬停触发弹簧动效与空间拟音 · 点击任意图标放大检视、下载 SVG 或复制代码</div>
+    </div>
+
+    <main class="gallery-stage">
+      <div id="icons-grid" class="icons-grid" aria-label="Jiggicons 80 个免费动态图标画廊"></div>
+      <div id="empty-state" class="empty-state is-hidden">
+        <div>没有找到匹配的图标，试试其他中英文关键词吧。</div>
+        <button type="button" id="btn-reset-filter" class="action-btn">重置筛选条件</button>
+      </div>
+    </main>
+
+    <footer class="licence-footer">
+      <div>
+        图标与物理动效/空间音频运行时源自 <strong>Adrian Abelarde · Jiggicons</strong>（<code>jiggicons@0.1.2</code> 官方 80 款免费集）。
+      </div>
+      <div>
+        运行时代码遵循 MIT License；图标与音效遵循 <a href="https://jiggicons.com/terms" target="_blank" rel="noopener noreferrer">Jiggicons Terms</a>（可免费商用、无需署名，禁止作为图标包转售或二次分发） · <a href="https://jiggicons.com" target="_blank" rel="noopener noreferrer">访问官网</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 居中聚焦弹窗（严格采用居中 Modal，严禁侧滑抽屉） -->
+  <div id="focus-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-index" class="modal-index">01</span>
+          <h2 id="modal-title" class="modal-title">Heart</h2>
+          <span id="modal-title-zh" class="modal-title-zh">爱心</span>
+          <span id="modal-category" class="modal-category-badge">人物与健康</span>
+        </div>
+        <button type="button" id="modal-close" class="modal-close-btn" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-stage-col">
+          <button type="button" id="modal-stage-btn" class="modal-stage-btn" aria-label="点击重播动效与空间音效">
+            <div id="modal-stage-icon" class="modal-stage-icon"></div>
+            <span class="modal-stage-hint">点击或按空格重播动效与音效</span>
+          </button>
+
+          <div class="modal-meta-grid">
+            <div class="modal-meta-box">
+              <span class="modal-meta-key">物理动效时长</span>
+              <span id="modal-duration" class="modal-meta-val">1100 ms</span>
+            </div>
+            <div class="modal-meta-box">
+              <span class="modal-meta-key">空间拟音材质</span>
+              <span id="modal-sound-material" class="modal-meta-val">心跳律动</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-controls-col">
+          <div class="modal-row">
+            <span class="modal-row-label">风格预览</span>
+            <div class="segmented-control" role="group" aria-label="弹窗风格切换">
+              <button type="button" class="segment-btn is-active" data-modal-variant="tonal" aria-pressed="true">Tonal</button>
+              <button type="button" class="segment-btn" data-modal-variant="duotone" aria-pressed="false">Duotone</button>
+              <button type="button" class="segment-btn" data-modal-variant="outline" aria-pressed="false">Outline</button>
+              <button type="button" class="segment-btn" data-modal-variant="solid" aria-pressed="false">Solid</button>
+              <button type="button" class="segment-btn" data-modal-variant="glass" aria-pressed="false">Glass</button>
+            </div>
+          </div>
+
+          <div class="modal-row">
+            <span class="modal-row-label">导出尺寸</span>
+            <div class="segmented-control size-control" role="group" aria-label="导出尺寸">
+              <button type="button" class="segment-btn" data-modal-size="24" aria-pressed="false">24px</button>
+              <button type="button" class="segment-btn is-active" data-modal-size="32" aria-pressed="true">32px</button>
+              <button type="button" class="segment-btn" data-modal-size="48" aria-pressed="false">48px</button>
+              <button type="button" class="segment-btn" data-modal-size="64" aria-pressed="false">64px</button>
+            </div>
+          </div>
+
+          <div class="modal-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="modal-bake-color" checked />
+              <span>导出与复制 SVG 时保留当前配色（取消则使用 <code>currentColor</code>）</span>
+            </label>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-tabs" role="tablist" aria-label="代码格式切换">
+              <div class="code-tab-list">
+                <button type="button" class="code-tab-btn is-active" data-code-tab="svg" role="tab" aria-selected="true">纯 SVG</button>
+                <button type="button" class="code-tab-btn" data-code-tab="html" role="tab" aria-selected="false">HTML CDN</button>
+                <button type="button" class="code-tab-btn" data-code-tab="npm" role="tab" aria-selected="false">npm / CLI</button>
+              </div>
+            </div>
+            <pre id="modal-code-preview" class="code-preview"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="modal-prev" class="action-btn">← 上一个</button>
+          <button type="button" id="modal-next" class="action-btn">下一个 →</button>
+          <button type="button" id="modal-replay" class="action-btn">重播动效</button>
+        </div>
+
+        <div class="modal-nav-group">
+          <span id="copy-toast" class="copy-toast" role="status" aria-live="polite">已复制</span>
+          <button type="button" id="modal-download-svg" class="action-btn">下载 SVG</button>
+          <button type="button" id="modal-copy-code" class="action-btn is-accent">复制当前代码</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 零依赖经典脚本（直接双击 file:// 或 GitHub Pages 均可离线运行） -->
+  <script src="./js/jiggicons-runtime.js"></script>
+  <script src="./js/jiggicons-data.js"></script>
+  <script src="./js/snippet-builder.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
