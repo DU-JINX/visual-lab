@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 Thinking Orbs — AI 语义思考球实验室</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-eyebrow">
+          <a href="../index.html" class="back-home-link">← Visual Lab</a>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>04 · Thinking Orbs</span>
+        </div>
+        <h1 class="brand-title">AI Thinking Orbs · 9 款 Agent 语义思考球</h1>
+        <p class="brand-subtitle">
+          零依赖纯 Canvas 2D 实现 9 种 AI 思考动词，支持点阵 / 等高线双形态、64px 头像与 24px 行内双密度调优、鼠标悬停弹性拨动及单模块独立 HTML 导出
+        </p>
+      </div>
+
+      <div class="controls-bar" role="toolbar" aria-label="形态、配色、主题与播放控制">
+        <div class="segmented-control" role="group" aria-label="绘制形态切换">
+          <button type="button" class="segment-btn is-active" data-variant="dots" aria-pressed="true">
+            点阵 Dots
+          </button>
+          <button type="button" class="segment-btn" data-variant="contour" aria-pressed="false">
+            等高线 Contour
+          </button>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="色彩模式切换">
+          <button type="button" class="segment-btn is-active" data-color-mode="mono" aria-pressed="true">
+            极简单色
+          </button>
+          <button type="button" class="segment-btn" data-color-mode="accent" aria-pressed="false">
+            流光强调
+          </button>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="配色主题切换">
+          <button type="button" class="segment-btn is-active" data-theme-opt="dark" aria-pressed="true">
+            暗黑原版
+          </button>
+          <button type="button" class="segment-btn" data-theme-opt="light" aria-pressed="false">
+            暖石浅色
+          </button>
+        </div>
+
+        <div class="segmented-control speed-control" role="group" aria-label="播放倍速">
+          <button type="button" class="segment-btn" data-speed="0.5" aria-pressed="false">0.5x</button>
+          <button type="button" class="segment-btn is-active" data-speed="1" aria-pressed="true">1x</button>
+          <button type="button" class="segment-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
+          <button type="button" class="segment-btn" data-speed="2" aria-pressed="false">2x</button>
+        </div>
+
+        <button type="button" id="btn-play-toggle" class="action-btn is-accent">
+          <span class="btn-indicator" aria-hidden="true"></span>
+          <span id="play-toggle-text">暂停动效</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-stack">
+      <!-- 顶部实景对照栏：同步展示当前选中思考球的 64px 头像态与 24px 行内独立调优态 -->
+      <section class="agent-live-bar" aria-label="AI 对话双尺寸实景对照条">
+        <div class="live-avatar-col">
+          <div id="live-avatar-stage" class="live-avatar-stage"></div>
+          <span class="live-size-tag">64px 头像态</span>
+        </div>
+
+        <div class="live-chat-col">
+          <div class="live-chat-header">
+            <span id="live-verb-badge" class="verb-badge">state="searching"</span>
+            <span id="live-title-zh" class="live-title-zh">经线检索</span>
+            <span class="live-hint">悬停任意球体可拨动粒子 · 点击卡片导出代码</span>
+          </div>
+
+          <div class="live-inline-pill">
+            <div id="live-inline-stage" class="live-inline-stage"></div>
+            <span id="live-prompt-text" class="live-prompt-text">正在向量知识库与上下文中检索关联片段…</span>
+            <span class="live-size-chip">24px 行内独立密度</span>
+          </div>
+        </div>
+
+        <div class="live-action-col">
+          <button type="button" id="btn-open-active" class="action-btn">放大与导出代码</button>
+        </div>
+      </section>
+
+      <!-- 9 款 AI 语义思考球 3×3 交互画廊 -->
+      <section class="orbs-section" aria-label="9 款 AI 语义思考球画廊">
+        <div id="orbs-grid" class="orbs-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 居中聚焦弹窗（严禁侧滑 Drawer，提供逐帧步进与单模块零依赖 HTML 导出） -->
+  <div id="focus-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-index" class="modal-index">01</span>
+          <span id="modal-verb" class="modal-verb">working</span>
+          <h2 id="modal-title" class="modal-title">WORKING</h2>
+          <span id="modal-title-zh" class="modal-title-zh">轨道运算</span>
+        </div>
+        <button type="button" id="modal-close" class="modal-close-btn" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-stage-col">
+          <div id="modal-stage" class="modal-stage"></div>
+          <div class="modal-inline-preview">
+            <div id="modal-inline-stage" class="modal-inline-stage"></div>
+            <span id="modal-prompt-demo" class="modal-prompt-demo"></span>
+          </div>
+        </div>
+
+        <div class="modal-details">
+          <p id="modal-summary" class="modal-summary"></p>
+
+          <div class="modal-meta-list">
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">基准周期</span>
+              <span id="modal-cycle" class="modal-meta-val">4.00s</span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">独立模块文件</span>
+              <span id="modal-file" class="modal-meta-val">js/orbs/01-working.js</span>
+            </div>
+          </div>
+
+          <div class="modal-step-row">
+            <button type="button" id="modal-step-back" class="action-btn">← 回退一帧</button>
+            <button type="button" id="modal-step-fwd" class="action-btn">前进一帧 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="modal-prev" class="action-btn">上一个</button>
+          <button type="button" id="modal-next" class="action-btn">下一个</button>
+        </div>
+
+        <div class="modal-nav-group">
+          <span id="copy-toast" class="copy-toast" role="status" aria-live="polite">已复制独立 HTML 源码</span>
+          <button type="button" id="modal-copy-code" class="action-btn is-accent">复制独立 HTML 代码</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心引擎与 9 个独立 AI 思考球模块 -->
+  <script src="./js/orb-utils.js"></script>
+  <script src="./js/registry.js"></script>
+  <script src="./js/snippet-builder.js"></script>
+  <script src="./js/orbs/01-working.js"></script>
+  <script src="./js/orbs/02-searching.js"></script>
+  <script src="./js/orbs/03-solving.js"></script>
+  <script src="./js/orbs/04-listening.js"></script>
+  <script src="./js/orbs/05-connecting.js"></script>
+  <script src="./js/orbs/06-weaving.js"></script>
+  <script src="./js/orbs/07-composing.js"></script>
+  <script src="./js/orbs/08-breathing.js"></script>
+  <script src="./js/orbs/09-shaping.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

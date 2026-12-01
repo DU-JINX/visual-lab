@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 Dot-Matrix Thinking — 36 款 6×6 霓虹点阵思考矩阵</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-eyebrow">
+          <a href="../index.html" class="back-home-link">← Visual Lab</a>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>05 · Dot-Matrix Thinking</span>
+        </div>
+        <h1 class="brand-title">36 Dot-Matrix Thinking · 6×6 霓虹点阵思考矩阵</h1>
+        <p class="brand-subtitle">
+          纯 Canvas 2D 零依赖复刻 6×6 共 36 款 AI 思考态点阵矩阵，支持 5×5 / 7×7 / 9×9 点阵密度、多色霓虹 / 极简单色与暗黑 / 暖石主题切换及单模块独立 HTML 导出
+        </p>
+      </div>
+
+      <div class="controls-bar" role="toolbar" aria-label="视图、密度、配色与播放控制">
+        <div class="segmented-control" role="group" aria-label="展示模式切换">
+          <button type="button" class="segment-btn is-active" data-mode="poster" aria-pressed="true">
+            6×6 海报墙
+          </button>
+          <button type="button" class="segment-btn" data-mode="gallery" aria-pressed="false">
+            36 卡片画廊
+          </button>
+        </div>
+
+        <div class="segmented-control density-control" role="group" aria-label="点阵分辨率切换">
+          <button type="button" class="segment-btn" data-grid-size="5" aria-pressed="false">5×5</button>
+          <button type="button" class="segment-btn is-active" data-grid-size="7" aria-pressed="true">7×7</button>
+          <button type="button" class="segment-btn" data-grid-size="9" aria-pressed="false">9×9</button>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="色彩模式切换">
+          <button type="button" class="segment-btn is-active" data-color-mode="neon" aria-pressed="true">
+            多色霓虹
+          </button>
+          <button type="button" class="segment-btn" data-color-mode="mono" aria-pressed="false">
+            极简单色
+          </button>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="深浅主题切换">
+          <button type="button" class="segment-btn is-active" data-theme-opt="dark" aria-pressed="true">
+            暗黑霓虹
+          </button>
+          <button type="button" class="segment-btn" data-theme-opt="light" aria-pressed="false">
+            暖石浅色
+          </button>
+        </div>
+
+        <div class="segmented-control speed-control" role="group" aria-label="播放倍速">
+          <button type="button" class="segment-btn" data-speed="0.5" aria-pressed="false">0.5x</button>
+          <button type="button" class="segment-btn is-active" data-speed="1" aria-pressed="true">1x</button>
+          <button type="button" class="segment-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
+          <button type="button" class="segment-btn" data-speed="2" aria-pressed="false">2x</button>
+        </div>
+
+        <button type="button" id="btn-play-toggle" class="action-btn is-accent">
+          <span class="btn-indicator" aria-hidden="true"></span>
+          <span id="play-toggle-text">暂停动效</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 模式一：1:1 原视频风格 6×6 霓虹点阵海报舞台 -->
+      <section id="poster-section" class="poster-section" aria-label="6列6行点阵思考海报矩阵">
+        <div id="poster-frame" class="poster-frame">
+          <div class="poster-header-bar">
+            <div class="poster-title-block">
+              <span class="poster-title-main">Thinking</span>
+              <span class="poster-title-sub">36 animations · 6 × 6</span>
+            </div>
+            <span class="poster-brand-mark">VISUAL LAB / MOTION</span>
+          </div>
+
+          <div id="poster-matrix" class="poster-matrix"></div>
+
+          <div class="poster-footer-bar">
+            <span>Dot-matrix studies</span>
+            <span id="poster-density-tag">7 × 7 OLED GRID</span>
+          </div>
+        </div>
+
+        <div id="poster-hud-text" class="poster-hud-bar" role="status" aria-live="polite">
+          <strong>#01 · R1C1</strong> RADIAL RIPPLE（中心涟漪）· 点击任意单格放大检视或导出独立 HTML
+        </div>
+      </section>
+
+      <!-- 模式二：36 卡片分类画廊 -->
+      <section id="gallery-section" class="gallery-section is-hidden" aria-label="全部 36 款点阵思考动效分类画廊">
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="按点阵算法流派筛选"></div>
+        <div id="loaders-grid" class="loaders-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 居中聚焦检视弹窗（严禁侧滑 Drawer，支持逐帧步进与单模块零依赖导出） -->
+  <div id="focus-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-index" class="modal-index">01</span>
+          <span id="modal-coord" class="modal-coord">R1 · C1</span>
+          <h2 id="modal-title" class="modal-title">RADIAL RIPPLE</h2>
+          <span id="modal-title-zh" class="modal-title-zh">中心涟漪</span>
+        </div>
+        <button type="button" id="modal-close" class="modal-close-btn" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-stage" class="modal-stage"></div>
+        <div class="modal-details">
+          <p id="modal-summary" class="modal-summary"></p>
+
+          <div class="modal-meta-list">
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">基准周期</span>
+              <span id="modal-cycle" class="modal-meta-val">1.50s</span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">当前密度与色系</span>
+              <span id="modal-spec" class="modal-meta-val">7×7 · crimson</span>
+            </div>
+          </div>
+
+          <div class="modal-step-row">
+            <button type="button" id="modal-step-back" class="action-btn">← 回退一帧</button>
+            <button type="button" id="modal-step-fwd" class="action-btn">前进一帧 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="modal-prev" class="action-btn">上一个</button>
+          <button type="button" id="modal-next" class="action-btn">下一个</button>
+        </div>
+
+        <div class="modal-nav-group">
+          <span id="copy-toast" class="copy-toast" role="status" aria-live="polite">已复制当前配置独立 HTML 代码</span>
+          <button type="button" id="modal-copy-code" class="action-btn is-accent">复制独立 HTML 代码</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心引擎与 6 大流派共 36 款点阵策略 -->
+  <script src="./js/matrix-utils.js"></script>
+  <script src="./js/registry.js"></script>
+  <script src="./js/snippet-builder.js"></script>
+  <script src="./js/patterns/01-ripples.js"></script>
+  <script src="./js/patterns/02-vortex.js"></script>
+  <script src="./js/patterns/03-waves.js"></script>
+  <script src="./js/patterns/04-geometry.js"></script>
+  <script src="./js/patterns/05-orbits.js"></script>
+  <script src="./js/patterns/06-fields.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

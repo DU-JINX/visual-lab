@@ -186,6 +186,12 @@
       overflow: visible;
     }
 
+    .preview-tile .loader-canvas {
+      width: 92%;
+      height: 92%;
+      display: block;
+    }
+
     .preview-strip.is-dark {
       background: #08080B;
       border-color: rgba(255, 255, 255, 0.08);
@@ -321,6 +327,19 @@
   <script src="./03-minimal-loading/js/loaders/04-lissajous.js"></script>
   <script src="./03-minimal-loading/js/loaders/09-moire.js"></script>
   <script src="./03-minimal-loading/js/loaders/15-helix.js"></script>
+  <script src="./04-thinking-orbs/js/orb-utils.js"></script>
+  <script src="./04-thinking-orbs/js/registry.js"></script>
+  <script src="./04-thinking-orbs/js/orbs/02-searching.js"></script>
+  <script src="./04-thinking-orbs/js/orbs/03-solving.js"></script>
+  <script src="./04-thinking-orbs/js/orbs/06-weaving.js"></script>
+  <script src="./04-thinking-orbs/js/orbs/09-shaping.js"></script>
+  <script src="./05-dot-matrix-thinking/js/matrix-utils.js"></script>
+  <script src="./05-dot-matrix-thinking/js/registry.js"></script>
+  <script src="./05-dot-matrix-thinking/js/patterns/01-ripples.js"></script>
+  <script src="./05-dot-matrix-thinking/js/patterns/02-vortex.js"></script>
+  <script src="./05-dot-matrix-thinking/js/patterns/04-geometry.js"></script>
+  <script src="./05-dot-matrix-thinking/js/patterns/05-orbits.js"></script>
+  <script src="./06-jiggicons/js/preview-icons.js"></script>
   <script src="./works.js"></script>
 
   <script>
@@ -337,6 +356,15 @@
        * @returns {object|undefined} 匹配的动效定义对象
        */
       function resolvePreviewLoader(loaderId) {
+        if (globalScope.JiggiconsPreviewRegistry && globalScope.JiggiconsPreviewRegistry.getById(loaderId)) {
+          return globalScope.JiggiconsPreviewRegistry.getById(loaderId);
+        }
+        if (globalScope.DotMatrixRegistry && globalScope.DotMatrixRegistry.getById(loaderId)) {
+          return globalScope.DotMatrixRegistry.getById(loaderId);
+        }
+        if (globalScope.ThinkingOrbsRegistry && globalScope.ThinkingOrbsRegistry.getById(loaderId)) {
+          return globalScope.ThinkingOrbsRegistry.getById(loaderId);
+        }
         if (globalScope.MinimalLoaderRegistry && globalScope.MinimalLoaderRegistry.getById(loaderId)) {
           return globalScope.MinimalLoaderRegistry.getById(loaderId);
         }

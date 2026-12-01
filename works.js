@@ -61,6 +61,45 @@
       previewTheme: 'light',
       previewLoaderIds: ['pendulum', 'lissajous', 'moire', 'helix'],
     },
+    {
+      index: '04',
+      slug: '04-thinking-orbs',
+      title: 'AI Thinking Orbs',
+      titleZh: '9 款 Agent 语义思考球',
+      path: './04-thinking-orbs/index.html',
+      date: '2026-12',
+      tags: ['Canvas 2D', 'Vanilla JS', '9 AI Verbs', 'Dots & Contour'],
+      description:
+        '零依赖纯 Canvas 2D 实现 9 种 AI Agent 语义思考态（working / searching / solving / listening / connecting / weaving / composing / breathing / shaping），支持点阵/等高线双形态、64px/24px 双密度实景对照、鼠标悬停弹性交互与单模块独立 HTML 导出。',
+      previewTheme: 'dark',
+      previewLoaderIds: ['orb-searching', 'orb-solving', 'orb-weaving', 'orb-shaping'],
+    },
+    {
+      index: '05',
+      slug: '05-dot-matrix-thinking',
+      title: '36 Dot-Matrix Thinking',
+      titleZh: '6×6 霓虹点阵思考矩阵',
+      path: './05-dot-matrix-thinking/index.html',
+      date: '2026-12',
+      tags: ['Canvas 2D', 'Vanilla JS', '36 Modules', '6×6 Matrix'],
+      description:
+        '纯 Canvas 2D 复刻 6×6 共 36 款 AI 点阵思考动效矩阵，涵盖波纹、螺旋、行波、几何、轨道与神经场域六大流派，支持 5×5 / 7×7 / 9×9 点阵密度、霓虹/单色与深浅双主题切换及单模块独立 HTML 导出。',
+      previewTheme: 'dark',
+      previewLoaderIds: ['dm-radial-ripple', 'dm-spiral-vortex', 'dm-quantum-cross', 'dm-twin-orbit'],
+    },
+    {
+      index: '06',
+      slug: '06-jiggicons',
+      title: '80 Jiggicons',
+      titleZh: '80 款弹簧动效与空间音效图标集',
+      path: './06-jiggicons/index.html',
+      date: '2026-12',
+      tags: ['SVG', 'Web Audio', '80 Icons', '5 Styles', 'Spring Motion'],
+      description:
+        '完整收录 Adrian Abelarde 的 Jiggicons 官方 80 款免费商用动态图标，支持 Tonal / Duotone / Outline / Solid / Glass 五种风格、原片柔彩与极简黑灰配色、Web Audio 空间拟音、17 类中英文检索与一键 SVG 导出。',
+      previewTheme: 'light',
+      previewLoaderIds: ['jigg-heart', 'jigg-bell', 'jigg-rocket', 'jigg-confetti'],
+    },
   ];
 
   globalScope.VisualLabWorks = Object.freeze(WORKS);
