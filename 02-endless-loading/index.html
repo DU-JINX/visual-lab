@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>54 Endless Loading — 纯代码复刻矩阵</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-eyebrow">
+          <a href="../index.html" class="back-home-link">← Visual Lab</a>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>02 · Endless Loading</span>
+        </div>
+        <h1 class="brand-title">无尽加载 · 54 款几何微交互矩阵</h1>
+        <p class="brand-subtitle">
+          1:1 纯代码复刻 Ramin Nasibov《endless loading》6×9 矩阵，支持纯黑原版与暖石浅色双主题切换及单模块独立导出
+        </p>
+      </div>
+
+      <div class="controls-bar" role="toolbar" aria-label="视图、主题与播放控制">
+        <div class="segmented-control" role="group" aria-label="展示模式切换">
+          <button type="button" class="segment-btn is-active" data-mode="poster" aria-pressed="true">
+            1:1 海报矩阵
+          </button>
+          <button type="button" class="segment-btn" data-mode="gallery" aria-pressed="false">
+            54 卡片画廊
+          </button>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="配色主题切换">
+          <button type="button" class="segment-btn is-active" data-theme-opt="dark" aria-pressed="true">
+            纯黑原版
+          </button>
+          <button type="button" class="segment-btn" data-theme-opt="light" aria-pressed="false">
+            暖石浅色
+          </button>
+        </div>
+
+        <div class="segmented-control speed-control" role="group" aria-label="播放倍速">
+          <button type="button" class="segment-btn" data-speed="0.5" aria-pressed="false">0.5x</button>
+          <button type="button" class="segment-btn is-active" data-speed="1" aria-pressed="true">1x</button>
+          <button type="button" class="segment-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
+          <button type="button" class="segment-btn" data-speed="2" aria-pressed="false">2x</button>
+        </div>
+
+        <button type="button" id="btn-play-toggle" class="action-btn is-accent">
+          <span class="btn-indicator" aria-hidden="true"></span>
+          <span id="play-toggle-text">暂停动效</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 模式一：1:1 原帖竖幅无边框 6×9 海报舞台 -->
+      <section id="poster-section" class="poster-section" aria-label="原帖 1:1 6列9行海报矩阵舞台">
+        <div class="poster-frame">
+          <div id="poster-matrix" class="poster-matrix"></div>
+        </div>
+        <div id="poster-hud-text" class="poster-hud-bar" role="status" aria-live="polite">
+          <strong>#01 · R1C1</strong> PENDULUM ARC（单摆彗弧）· 点击任意单格放大检视或导出独立 HTML
+        </div>
+      </section>
+
+      <!-- 模式二：54 卡片分类总览画廊 -->
+      <section id="gallery-section" class="gallery-section is-hidden" aria-label="全部 54 个动效分类卡片画廊">
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="按动效几何流派筛选"></div>
+        <div id="loaders-grid" class="loaders-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 居中聚焦弹窗（用于放大检视单个动效、逐帧步进与一键复制独立 HTML） -->
+  <div id="focus-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-index" class="modal-index">01</span>
+          <span id="modal-coord" class="modal-coord">R1 · C1</span>
+          <h2 id="modal-title" class="modal-title">PENDULUM ARC</h2>
+          <span id="modal-title-zh" class="modal-title-zh">单摆彗弧</span>
+        </div>
+        <button type="button" id="modal-close" class="modal-close-btn" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-stage" class="modal-stage"></div>
+        <div class="modal-details">
+          <p id="modal-summary" class="modal-summary"></p>
+
+          <div class="modal-meta-list">
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">单周期时长</span>
+              <span id="modal-cycle" class="modal-meta-val">2.40s</span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">独立模块文件</span>
+              <span id="modal-file" class="modal-meta-val">js/loaders/01-pendulum-arc.js</span>
+            </div>
+          </div>
+
+          <div class="modal-step-row">
+            <button type="button" id="modal-step-back" class="action-btn">← 回退一帧</button>
+            <button type="button" id="modal-step-fwd" class="action-btn">前进一帧 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="modal-prev" class="action-btn">上一个</button>
+          <button type="button" id="modal-next" class="action-btn">下一个</button>
+        </div>
+
+        <div class="modal-nav-group">
+          <span id="copy-toast" class="copy-toast" role="status" aria-live="polite">已复制当前主题独立 HTML 代码</span>
+          <button type="button" id="modal-copy-code" class="action-btn is-accent">复制独立 HTML 代码</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心公共库 -->
+  <script src="./js/endless-utils.js"></script>
+  <script src="./js/registry.js"></script>
+  <script src="./js/snippet-builder.js"></script>
+
+  <!-- 54 个完全独立的 Loader 模块（严格对应原帖 6 列 × 9 行坐标 R1C1–R9C6） -->
+  <script src="./js/loaders/01-pendulum-arc.js"></script>
+  <script src="./js/loaders/02-planetary-orbit.js"></script>
+  <script src="./js/loaders/03-polygon-morph.js"></script>
+  <script src="./js/loaders/04-sine-comet.js"></script>
+  <script src="./js/loaders/05-hexagram-pulse.js"></script>
+  <script src="./js/loaders/06-cube-tumble.js"></script>
+  <script src="./js/loaders/07-cube-diagonal.js"></script>
+  <script src="./js/loaders/08-triad-elastic.js"></script>
+  <script src="./js/loaders/09-square-perimeter.js"></script>
+  <script src="./js/loaders/10-sonar-rings.js"></script>
+  <script src="./js/loaders/11-cube-turntable.js"></script>
+  <script src="./js/loaders/12-pentagram-breath.js"></script>
+  <script src="./js/loaders/13-bead-squircle.js"></script>
+  <script src="./js/loaders/14-symmetric-eq.js"></script>
+  <script src="./js/loaders/15-gyro-swoop.js"></script>
+  <script src="./js/loaders/16-dna-helix.js"></script>
+  <script src="./js/loaders/17-pendulum-wide.js"></script>
+  <script src="./js/loaders/18-staircase-bars.js"></script>
+  <script src="./js/loaders/19-infinity-loop.js"></script>
+  <script src="./js/loaders/20-hud-orbital.js"></script>
+  <script src="./js/loaders/21-diamond-ripple.js"></script>
+  <script src="./js/loaders/22-newton-cradle-alpha.js"></script>
+  <script src="./js/loaders/23-vertical-ribbon.js"></script>
+  <script src="./js/loaders/24-newton-cradle-beta.js"></script>
+  <script src="./js/loaders/25-polygon-heptagon.js"></script>
+  <script src="./js/loaders/26-rosette-mandala.js"></script>
+  <script src="./js/loaders/27-staircase-reverse.js"></script>
+  <script src="./js/loaders/28-dna-counter.js"></script>
+  <script src="./js/loaders/29-wave-fan-cascade.js"></script>
+  <script src="./js/loaders/30-bead-diamond.js"></script>
+  <script src="./js/loaders/31-square-counter.js"></script>
+  <script src="./js/loaders/32-polygon-pentagon.js"></script>
+  <script src="./js/loaders/33-dot-matrix-wave.js"></script>
+  <script src="./js/loaders/34-mandala-bloom.js"></script>
+  <script src="./js/loaders/35-hud-counter.js"></script>
+  <script src="./js/loaders/36-gyro-steep.js"></script>
+  <script src="./js/loaders/37-hud-trinity.js"></script>
+  <script src="./js/loaders/38-planet-incline.js"></script>
+  <script src="./js/loaders/39-astroid-cushion.js"></script>
+  <script src="./js/loaders/40-sine-counter.js"></script>
+  <script src="./js/loaders/41-dna-phase.js"></script>
+  <script src="./js/loaders/42-newton-cradle-gamma.js"></script>
+  <script src="./js/loaders/43-hyperboloid-pinch.js"></script>
+  <script src="./js/loaders/44-mandala-pulse.js"></script>
+  <script src="./js/loaders/45-bead-oval.js"></script>
+  <script src="./js/loaders/46-hyperboloid-open.js"></script>
+  <script src="./js/loaders/47-diamond-perimeter.js"></script>
+  <script src="./js/loaders/48-triad-flip.js"></script>
+  <script src="./js/loaders/49-dual-satellite.js"></script>
+  <script src="./js/loaders/50-pendulum-counter.js"></script>
+  <script src="./js/loaders/51-sonar-echo.js"></script>
+  <script src="./js/loaders/52-quad-constellation.js"></script>
+  <script src="./js/loaders/53-crown-amphitheater.js"></script>
+  <script src="./js/loaders/54-hyperboloid-twist.js"></script>
+
+  <!-- 主应用控制器 -->
+  <script src="./js/app.js"></script>
+</body>
+</html>

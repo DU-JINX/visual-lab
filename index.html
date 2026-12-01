@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Lab — 个人视觉源码实验室</title>
+  <style>
+    :root {
+      --canvas-bg: #E7E6E0;
+      --surface-card: #F6F7F2;
+      --surface-chip: #E9E8E1;
+      --ink-primary: #1A1A17;
+      --ink-secondary: #585850;
+      --ink-muted: #7C7C74;
+      --ink-index: #A5A59D;
+      --accent: #FF6214;
+      --border-subtle: rgba(26, 26, 23, 0.08);
+      --border-strong: rgba(26, 26, 23, 0.16);
+      --shadow-card: 0 2px 12px rgba(26, 26, 23, 0.045), 0 1px 2px rgba(26, 26, 23, 0.03);
+      --shadow-card-hover: 0 16px 34px rgba(26, 26, 23, 0.09), 0 3px 8px rgba(26, 26, 23, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--canvas-bg);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 40px 32px 72px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 32px;
+      padding-bottom: 28px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .accent-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 40px;
+      font-weight: 680;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 18px;
+      color: var(--ink-secondary);
+      max-width: 680px;
+    }
+
+    .hero-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink-secondary);
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-stats strong {
+      color: var(--ink-primary);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(540px, 1fr));
+      gap: 24px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface-card);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--shadow-card);
+      padding: 26px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(255, 98, 20, 0.3);
+    }
+
+    .work-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .work-index {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .work-date {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .preview-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: var(--surface-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      box-shadow: 0 1px 4px rgba(26, 26, 23, 0.04);
+    }
+
+    .preview-tile .loader-svg {
+      width: 90%;
+      height: 90%;
+      display: block;
+      overflow: visible;
+    }
+
+    .preview-strip.is-dark {
+      background: #08080B;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .preview-strip.is-dark .preview-tile {
+      background: #101016;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .work-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .work-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .work-title-zh {
+      font-size: 18px;
+      color: var(--ink-secondary);
+    }
+
+    .work-desc {
+      margin: 0;
+      font-size: 18px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .work-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink-secondary);
+      background: var(--surface-chip);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .work-cta {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.16s ease, transform 0.16s ease;
+    }
+
+    .work-card:hover .work-cta {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        padding: 24px 18px 48px;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span>DU-JINX / VISUAL-LAB</span>
+        </div>
+        <h1 class="hero-title">Visual Lab 视觉源码实验室</h1>
+        <p class="hero-subtitle">
+          收录个人用纯代码实现的动效复刻、几何微交互与视觉实验，所有作品按编号分目录维护、开箱即看。
+        </p>
+      </div>
+      <div class="hero-stats">
+        <span>已收录作品</span>
+        <strong id="works-count">01</strong>
+      </div>
+    </header>
+
+    <main>
+      <div id="works-grid" class="works-grid" aria-label="视觉作品列表"></div>
+    </main>
+  </div>
+
+  <!-- 复用各作品的代表模块，在索引卡片中提供实时可动缩略预览 -->
+  <script src="./01-minimalist-loaders/js/svg-utils.js"></script>
+  <script src="./01-minimalist-loaders/js/registry.js"></script>
+  <script src="./01-minimalist-loaders/js/loaders/01-syncing.js"></script>
+  <script src="./01-minimalist-loaders/js/loaders/05-unpacking.js"></script>
+  <script src="./01-minimalist-loaders/js/loaders/16-building.js"></script>
+  <script src="./01-minimalist-loaders/js/loaders/18-downloading.js"></script>
+  <script src="./02-endless-loading/js/endless-utils.js"></script>
+  <script src="./02-endless-loading/js/registry.js"></script>
+  <script src="./02-endless-loading/js/loaders/01-pendulum-arc.js"></script>
+  <script src="./02-endless-loading/js/loaders/02-planetary-orbit.js"></script>
+  <script src="./02-endless-loading/js/loaders/15-gyro-swoop.js"></script>
+  <script src="./02-endless-loading/js/loaders/54-hyperboloid-twist.js"></script>
+  <script src="./03-minimal-loading/js/svg-utils.js"></script>
+  <script src="./03-minimal-loading/js/registry.js"></script>
+  <script src="./03-minimal-loading/js/loaders/03-pendulum.js"></script>
+  <script src="./03-minimal-loading/js/loaders/04-lissajous.js"></script>
+  <script src="./03-minimal-loading/js/loaders/09-moire.js"></script>
+  <script src="./03-minimal-loading/js/loaders/15-helix.js"></script>
+  <script src="./works.js"></script>
+
+  <script>
+    /**
+     * Visual Lab 首页作品索引渲染与实时缩略动效驱动。
+     */
+    (function initLabHome(globalScope) {
+      'use strict';
+
+      /**
+       * 按模块 ID 从已加载的各作品注册中心查找动效定义。
+       *
+       * @param {string} loaderId - 预览动效模块唯一标识
+       * @returns {object|undefined} 匹配的动效定义对象
+       */
+      function resolvePreviewLoader(loaderId) {
+        if (globalScope.MinimalLoaderRegistry && globalScope.MinimalLoaderRegistry.getById(loaderId)) {
+          return globalScope.MinimalLoaderRegistry.getById(loaderId);
+        }
+        if (globalScope.EndlessRegistry && globalScope.EndlessRegistry.getById(loaderId)) {
+          return globalScope.EndlessRegistry.getById(loaderId);
+        }
+        if (globalScope.LoaderRegistry && globalScope.LoaderRegistry.getById(loaderId)) {
+          return globalScope.LoaderRegistry.getById(loaderId);
+        }
+        return undefined;
+      }
+
+      /**
+       * 创建单个视觉作品卡片，并挂载可选的实时动效缩略预览条。
+       *
+       * @param {object} work - 作品配置项
+       * @param {Array<{render: function(number): void}>} previewInstances - 收集需驱动的实时预览实例
+       * @returns {HTMLAnchorElement} 作品卡片 DOM
+       */
+      function buildWorkCard(work, previewInstances) {
+        const card = document.createElement('a');
+        card.className = 'work-card';
+        card.href = work.path;
+
+        // 1. 头部编号与日期行
+        const head = document.createElement('div');
+        head.className = 'work-card-head';
+        head.innerHTML = `<span class="work-index">WORK ${work.index}</span><span class="work-date">${work.date}</span>`;
+        card.appendChild(head);
+
+        // 2. 若配置了实时预览模块，则挂载 4 格动态预览条
+        if (Array.isArray(work.previewLoaderIds) && work.previewLoaderIds.length > 0) {
+          const strip = document.createElement('div');
+          strip.className = work.previewTheme === 'dark' ? 'preview-strip is-dark' : 'preview-strip';
+          for (const loaderId of work.previewLoaderIds) {
+            const def = resolvePreviewLoader(loaderId);
+            if (!def) continue;
+            const tile = document.createElement('div');
+            tile.className = 'preview-tile';
+            strip.appendChild(tile);
+            previewInstances.push(def.create(tile));
+          }
+          card.appendChild(strip);
+        }
+
+        // 3. 标题、中文副题与简介
+        const titleRow = document.createElement('div');
+        titleRow.className = 'work-title-row';
+        titleRow.innerHTML = `<h2 class="work-title">${work.title}</h2><span class="work-title-zh">${work.titleZh}</span>`;
+        card.appendChild(titleRow);
+
+        const desc = document.createElement('p');
+        desc.className = 'work-desc';
+        desc.textContent = work.description;
+        card.appendChild(desc);
+
+        // 4. 底部技术标签与进入按钮
+        const footer = document.createElement('div');
+        footer.className = 'work-footer';
+
+        const tags = document.createElement('div');
+        tags.className = 'tag-list';
+        for (const tagText of work.tags) {
+          const pill = document.createElement('span');
+          pill.className = 'tag-pill';
+          pill.textContent = tagText;
+          tags.appendChild(pill);
+        }
+
+        const cta = document.createElement('span');
+        cta.className = 'work-cta';
+        cta.textContent = '进入作品 →';
+
+        footer.appendChild(tags);
+        footer.appendChild(cta);
+        card.appendChild(footer);
+        return card;
+      }
+
+      /**
+       * 启动首页渲染并驱动所有缩略预览动效。
+       *
+       * @returns {void}
+       */
+      function mountHome() {
+        const works = globalScope.VisualLabWorks || [];
+        const gridEl = document.getElementById('works-grid');
+        const countEl = document.getElementById('works-count');
+        const previewInstances = [];
+
+        countEl.textContent = String(works.length).padStart(2, '0');
+        gridEl.innerHTML = '';
+
+        for (const work of works) {
+          gridEl.appendChild(buildWorkCard(work, previewInstances));
+        }
+
+        if (previewInstances.length > 0 && globalScope.LoaderRegistry) {
+          const clock = new globalScope.LoaderRegistry.AnimationClock();
+          clock.subscribe((elapsed) => {
+            for (let i = 0; i < previewInstances.length; i += 1) {
+              previewInstances[i].render(elapsed);
+            }
+          });
+          clock.start();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', mountHome);
+    }(window));
+  </script>
+</body>
+</html>

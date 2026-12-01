@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>18 Minimal Loading — 纯代码数学与物理动效集</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-eyebrow">
+          <a href="../index.html" class="back-home-link">← Visual Lab</a>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>03 · Minimal Loading</span>
+        </div>
+        <h1 class="brand-title">极简数学与物理 Loader 动效集</h1>
+        <p class="brand-subtitle">
+          纯黑白灰 SVG + 零依赖原生 JS 复刻 Ramin Nasibov《minimal loading》18 款几何/波动/干涉动效
+        </p>
+      </div>
+
+      <div class="controls-bar" role="toolbar" aria-label="视图与播放控制">
+        <div class="segmented-control" role="group" aria-label="展示模式切换">
+          <button type="button" class="segment-btn is-active" data-mode="marquee" aria-pressed="true">
+            1:1 原片舞台
+          </button>
+          <button type="button" class="segment-btn" data-mode="grid" aria-pressed="false">
+            18 宫格总览
+          </button>
+        </div>
+
+        <div class="segmented-control speed-control" role="group" aria-label="播放倍速">
+          <button type="button" class="segment-btn" data-speed="0.5" aria-pressed="false">0.5x</button>
+          <button type="button" class="segment-btn is-active" data-speed="1" aria-pressed="true">1x</button>
+          <button type="button" class="segment-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
+          <button type="button" class="segment-btn" data-speed="2" aria-pressed="false">2x</button>
+        </div>
+
+        <button type="button" id="btn-marquee-lock" class="action-btn">
+          锁定舞台
+        </button>
+
+        <button type="button" id="btn-play-toggle" class="action-btn is-accent">
+          <span class="btn-indicator" aria-hidden="true"></span>
+          <span id="play-toggle-text">暂停动效</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 模式一：1:1 原视频无框分步横滑舞台 -->
+      <section id="marquee-section" class="marquee-section" aria-label="原视频 1:1 分步横滑画廊舞台">
+        <div class="marquee-stage-frame">
+          <div class="stage-progress-track" aria-hidden="true">
+            <div id="stage-progress-bar" class="stage-progress-bar"></div>
+          </div>
+          <div id="marquee-track" class="marquee-track"></div>
+        </div>
+        <div class="stage-bottom-bar">
+          <div class="stage-step-group" role="group" aria-label="手动切换舞台列">
+            <button type="button" id="btn-prev-col" class="stage-step-btn">‹ 上一列</button>
+            <button type="button" id="btn-next-col" class="stage-step-btn">下一列 ›</button>
+          </div>
+          <p class="stage-caption">
+            6 列 × 3 行分步轮播（驻留 2.2s + 缓动推进 1.1s，19.8s 完整一轮）· 点击任意图形放大检视与复制源码
+          </p>
+        </div>
+      </section>
+
+      <!-- 模式二：18 宫格总览画廊 -->
+      <section id="grid-section" class="grid-section is-hidden" aria-label="全部 18 个动效总览画廊">
+        <div id="loaders-grid" class="loaders-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 居中聚焦弹窗（放大检视单个动效与导出独立 HTML） -->
+  <div id="focus-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-index" class="modal-index">01</span>
+          <h2 id="modal-title" class="modal-title">ORBIT</h2>
+          <span id="modal-title-zh" class="modal-title-zh">椭圆伴星轨道</span>
+        </div>
+        <button type="button" id="modal-close" class="modal-close-btn" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-stage" class="modal-stage"></div>
+        <div class="modal-details">
+          <p id="modal-summary" class="modal-summary"></p>
+
+          <div class="modal-meta-list">
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">单周期时长</span>
+              <span id="modal-cycle" class="modal-meta-val">1.8s</span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">独立模块文件</span>
+              <span id="modal-file" class="modal-meta-val">js/loaders/01-orbit.js</span>
+            </div>
+          </div>
+
+          <div class="modal-step-row">
+            <button type="button" id="modal-step-back" class="action-btn">← 回退一帧</button>
+            <button type="button" id="modal-step-fwd" class="action-btn">前进一帧 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="modal-prev" class="action-btn">上一个</button>
+          <button type="button" id="modal-next" class="action-btn">下一个</button>
+        </div>
+
+        <div class="modal-nav-group" style="align-items: center;">
+          <span id="copy-toast" class="copy-toast" role="status" aria-live="polite">已复制独立 HTML 代码</span>
+          <button type="button" id="modal-copy-code" class="action-btn is-accent">复制独立 HTML 代码</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心公共库 -->
+  <script src="./js/svg-utils.js"></script>
+  <script src="./js/registry.js"></script>
+  <script src="./js/snippet-builder.js"></script>
+
+  <!-- 18 个完全独立的数学/物理 Loader 模块 -->
+  <script src="./js/loaders/01-orbit.js"></script>
+  <script src="./js/loaders/02-arc.js"></script>
+  <script src="./js/loaders/03-pendulum.js"></script>
+  <script src="./js/loaders/04-lissajous.js"></script>
+  <script src="./js/loaders/05-rotor.js"></script>
+  <script src="./js/loaders/06-slits.js"></script>
+  <script src="./js/loaders/07-ripple.js"></script>
+  <script src="./js/loaders/08-fold.js"></script>
+  <script src="./js/loaders/09-moire.js"></script>
+  <script src="./js/loaders/10-sort.js"></script>
+  <script src="./js/loaders/11-counter.js"></script>
+  <script src="./js/loaders/12-spiral.js"></script>
+  <script src="./js/loaders/13-cube.js"></script>
+  <script src="./js/loaders/14-wave.js"></script>
+  <script src="./js/loaders/15-helix.js"></script>
+  <script src="./js/loaders/16-buffer.js"></script>
+  <script src="./js/loaders/17-blob.js"></script>
+  <script src="./js/loaders/18-dual.js"></script>
+
+  <!-- 主应用控制器 -->
+  <script src="./js/app.js"></script>
+</body>
+</html>

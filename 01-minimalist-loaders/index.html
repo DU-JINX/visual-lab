@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>18 Minimalist Loaders — 纯代码复刻</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-eyebrow">
+          <a href="../index.html" class="back-home-link">← Visual Lab</a>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>01 · Minimalist Loaders</span>
+        </div>
+        <h1 class="brand-title">极简几何 Loader 动效集</h1>
+        <p class="brand-subtitle">
+          纯 SVG + 零依赖原生 JS 高还原复刻（灵感源自 Ramin Nasibov），点击任意卡片可放大检视或复制独立代码
+        </p>
+      </div>
+
+      <div class="controls-bar" role="toolbar" aria-label="视图与播放控制">
+        <div class="segmented-control" role="group" aria-label="展示模式切换">
+          <button type="button" class="segment-btn is-active" data-mode="marquee" aria-pressed="true">
+            1:1 无缝横滚
+          </button>
+          <button type="button" class="segment-btn" data-mode="grid" aria-pressed="false">
+            18 宫格总览
+          </button>
+        </div>
+
+        <div class="segmented-control speed-control" role="group" aria-label="播放倍速">
+          <button type="button" class="segment-btn" data-speed="0.5" aria-pressed="false">0.5x</button>
+          <button type="button" class="segment-btn is-active" data-speed="1" aria-pressed="true">1x</button>
+          <button type="button" class="segment-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
+          <button type="button" class="segment-btn" data-speed="2" aria-pressed="false">2x</button>
+        </div>
+
+        <button type="button" id="btn-marquee-lock" class="action-btn">
+          锁定横滚
+        </button>
+
+        <button type="button" id="btn-play-toggle" class="action-btn is-accent">
+          <span class="btn-indicator" aria-hidden="true"></span>
+          <span id="play-toggle-text">暂停动效</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 模式一：1:1 原视频无缝横滚舞台 -->
+      <section id="marquee-section" class="marquee-section" aria-label="原视频 1:1 横向无缝滚动舞台">
+        <div class="marquee-stage-frame">
+          <div id="marquee-track" class="marquee-track"></div>
+        </div>
+        <p class="stage-caption">
+          6 列 × 3 行纵向编号无缝循环（16 秒完整一轮）· 空格键随时暂停 · 点击任意卡片单独放大
+        </p>
+      </section>
+
+      <!-- 模式二：18 宫格总览 -->
+      <section id="grid-section" class="grid-section is-hidden" aria-label="全部 18 个动效总览画廊">
+        <div id="loaders-grid" class="loaders-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 居中聚焦弹窗（用于放大检视单个动效与复制独立代码） -->
+  <div id="focus-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-index" class="modal-index">01</span>
+          <h2 id="modal-title" class="modal-title">SYNCING</h2>
+          <span id="modal-title-zh" class="modal-title-zh">同步圆环</span>
+        </div>
+        <button type="button" id="modal-close" class="modal-close-btn" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-stage" class="modal-stage"></div>
+        <div class="modal-details">
+          <p id="modal-summary" class="modal-summary"></p>
+
+          <div class="modal-meta-list">
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">单周期时长</span>
+              <span id="modal-cycle" class="modal-meta-val">2.2s</span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-key">独立模块文件</span>
+              <span id="modal-file" class="modal-meta-val">01-syncing.js</span>
+            </div>
+          </div>
+
+          <div class="modal-step-row">
+            <button type="button" id="modal-step-back" class="action-btn">← 回退一帧</button>
+            <button type="button" id="modal-step-fwd" class="action-btn">前进一帧 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="modal-prev" class="action-btn">上一个</button>
+          <button type="button" id="modal-next" class="action-btn">下一个</button>
+        </div>
+
+        <div class="modal-nav-group" style="align-items: center;">
+          <span id="copy-toast" class="copy-toast" role="status" aria-live="polite">已复制独立 HTML 代码</span>
+          <button type="button" id="modal-copy-code" class="action-btn is-accent">复制独立 HTML 代码</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心公共库 -->
+  <script src="./js/svg-utils.js"></script>
+  <script src="./js/registry.js"></script>
+  <script src="./js/snippet-builder.js"></script>
+
+  <!-- 18 个完全独立的 Loader 模块 -->
+  <script src="./js/loaders/01-syncing.js"></script>
+  <script src="./js/loaders/02-processing.js"></script>
+  <script src="./js/loaders/03-buffering.js"></script>
+  <script src="./js/loaders/04-connecting.js"></script>
+  <script src="./js/loaders/05-unpacking.js"></script>
+  <script src="./js/loaders/06-scanning.js"></script>
+  <script src="./js/loaders/07-retrying.js"></script>
+  <script src="./js/loaders/08-uploading.js"></script>
+  <script src="./js/loaders/09-rendering.js"></script>
+  <script src="./js/loaders/10-calibrating.js"></script>
+  <script src="./js/loaders/11-installing.js"></script>
+  <script src="./js/loaders/12-compressing.js"></script>
+  <script src="./js/loaders/13-pairing.js"></script>
+  <script src="./js/loaders/14-searching.js"></script>
+  <script src="./js/loaders/15-balancing.js"></script>
+  <script src="./js/loaders/16-building.js"></script>
+  <script src="./js/loaders/17-decoding.js"></script>
+  <script src="./js/loaders/18-downloading.js"></script>
+
+  <!-- 主应用控制器 -->
+  <script src="./js/app.js"></script>
+</body>
+</html>
